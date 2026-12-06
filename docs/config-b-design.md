@@ -825,4 +825,14 @@ training-data generation or experiment took place, and the execution guard refus
   preprocessing gate on real rows, the stage-5 determinism rerun, and the ledger.
 
 Amendment 1 and the identity addendum were signed on 2026-11-10T11:39:06Z, and stages 1–5 were authorized on
-2026-11-25T18:33:21Z. Stage 1 (arm A only, seed 0) is the next run.
+2026-11-25T18:33:21Z.
+
+**Status (2026-12-06): Config B has run in full.** Stages 1 to 5 ran from 2026-11-25 to 2026-12-02, each under a
+separate owner authorization, and the report step on 2026-12-06. Measured compute was 34.29 of the approved 71.5
+CPU-h. The determinism rerun reproduced every reference outer fold exactly, and no invariant failed. The identity
+`7b900fea59b6cf35` was unchanged throughout.
+- **Results:** `docs/config-b-results.md` (Document B). In brief, the fixed CAGE-derived replay composition gave no
+  practically meaningful gain against size-proportional replay or no replay. The one distinguishable difference
+  (`dos`, +0.07 percentage points) is negligible.
+- **Audit evidence:** `docs/audits/`.
+- **Decisions and next steps:** `docs/decisions/config-b-closure.md` (Document A), pending owner approval.
