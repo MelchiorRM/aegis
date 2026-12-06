@@ -1,0 +1,165 @@
+{
+ "shortcut_rules": {
+  "A": {
+   "evaluation_role": "artifact-resistance and sensitivity audit; not an unbiased generalization estimate",
+   "primary_metric": "raw_recall",
+   "secondary_metrics": [
+    "overlap_excluded_recall: raw rows without feature vectors carrying several attack families",
+    "recall on deduplicated rows"
+   ],
+   "primary_target_fpr": 0.01,
+   "min_recall_drop": 0.1,
+   "interval": "95% percentile bootstrap of the mean paired per-seed drop; lower bound above zero",
+   "multiple_comparison_correction": "none",
+   "n_comparisons": 16,
+   "n_comparisons_by_dataset": {
+    "cicids2017_improved": 16
+   },
+   "n_comparisons_by_treatment": {
+    "all_controls": 4,
+    "neutralize_missing_markers": 4,
+    "no_tcp_window": 4,
+    "remove_matching_signatures": 4
+   },
+   "n_not_testable": 0,
+   "n_shortcut_dependent": 3,
+   "n_shortcut_dependent_overlap_excluded": 3,
+   "n_shortcut_dependent_dedup": 2,
+   "treatments_outside_the_rule": [
+    "missingness_only"
+   ],
+   "exploratory_treatments_not_counted": [
+    "no_extractor_features"
+   ],
+   "exploratory_report": "exploratory_effects.csv"
+  },
+  "B": {
+   "evaluation_role": "artifact-resistance and sensitivity audit; not an unbiased generalization estimate",
+   "primary_metric": "raw_recall",
+   "secondary_metrics": [
+    "overlap_excluded_recall: raw rows without feature vectors carrying several attack families",
+    "recall on deduplicated rows"
+   ],
+   "primary_target_fpr": 0.01,
+   "min_recall_drop": 0.1,
+   "interval": "95% percentile bootstrap of the mean paired per-seed drop; lower bound above zero",
+   "multiple_comparison_correction": "none",
+   "n_comparisons": 16,
+   "n_comparisons_by_dataset": {
+    "cicids2017_improved": 16
+   },
+   "n_comparisons_by_treatment": {
+    "all_controls": 4,
+    "neutralize_missing_markers": 4,
+    "no_tcp_window": 4,
+    "remove_matching_signatures": 4
+   },
+   "n_not_testable": 0,
+   "n_shortcut_dependent": 3,
+   "n_shortcut_dependent_overlap_excluded": 3,
+   "n_shortcut_dependent_dedup": 2,
+   "treatments_outside_the_rule": [
+    "missingness_only"
+   ],
+   "exploratory_treatments_not_counted": [
+    "no_extractor_features"
+   ],
+   "exploratory_report": "exploratory_effects.csv"
+  },
+  "B0": {
+   "evaluation_role": "artifact-resistance and sensitivity audit; not an unbiased generalization estimate",
+   "primary_metric": "raw_recall",
+   "secondary_metrics": [
+    "overlap_excluded_recall: raw rows without feature vectors carrying several attack families",
+    "recall on deduplicated rows"
+   ],
+   "primary_target_fpr": 0.01,
+   "min_recall_drop": 0.1,
+   "interval": "95% percentile bootstrap of the mean paired per-seed drop; lower bound above zero",
+   "multiple_comparison_correction": "none",
+   "n_comparisons": 16,
+   "n_comparisons_by_dataset": {
+    "cicids2017_improved": 16
+   },
+   "n_comparisons_by_treatment": {
+    "all_controls": 4,
+    "neutralize_missing_markers": 4,
+    "no_tcp_window": 4,
+    "remove_matching_signatures": 4
+   },
+   "n_not_testable": 0,
+   "n_shortcut_dependent": 3,
+   "n_shortcut_dependent_overlap_excluded": 3,
+   "n_shortcut_dependent_dedup": 0,
+   "treatments_outside_the_rule": [
+    "missingness_only"
+   ],
+   "exploratory_treatments_not_counted": [
+    "no_extractor_features"
+   ],
+   "exploratory_report": "exploratory_effects.csv"
+  }
+ },
+ "neither_family_control": {
+  "folds": [
+   "(brute_force, portscan)",
+   "(portscan, brute_force)"
+  ],
+  "rows": 120,
+  "identical": true
+ },
+ "primary_by_fold_group": {
+  "two_family": [
+   {
+    "family": "bot",
+    "mean_diff": 0.021739130434782615,
+    "ci_low": -0.01467391304347827,
+    "ci_high": 0.07038043478260872,
+    "cohen_dz": 0.3823093432206284,
+    "p_wilcoxon": 0.625,
+    "classification": "inconclusive"
+   },
+   {
+    "family": "dos",
+    "mean_diff": 0.0007414404486127069,
+    "ci_low": 0.00011620148587965229,
+    "ci_high": 0.001354684419254948,
+    "cohen_dz": 0.8961545185141665,
+    "p_wilcoxon": 0.1875,
+    "classification": "positive"
+   }
+  ],
+  "single_family": [
+   {
+    "family": "brute_force",
+    "mean_diff": 0.00028847540747147795,
+    "ci_low": -0.0003461704889658801,
+    "ci_high": 0.0008654262224145226,
+    "cohen_dz": 0.36214298417002894,
+    "p_wilcoxon": 0.625,
+    "classification": "inconclusive"
+   },
+   {
+    "family": "portscan",
+    "mean_diff": -0.004605927228775763,
+    "ci_low": -0.07508111925071369,
+    "ci_high": 0.06586926479316216,
+    "cohen_dz": -0.04930385299829745,
+    "p_wilcoxon": 1.0,
+    "classification": "inconclusive"
+   }
+  ]
+ },
+ "pooled_estimate": "none: held-out families are never pooled (section 9.1)",
+ "limitations": [
+  "Single-dataset result on improved CICIDS2017; not cross-dataset validation. UNSW-NB15: B = B0 = A by construction (no mapping qualified); no Config B fit was run there.",
+  "B \u2212 B0 is the effect of the specified replay-composition policies (CAGE-derived split over the mapped seen families vs size-proportional replay over the seen attack pool), not an isolated causal effect of simulator information. In the bot fold B0 is about 92% dos replay.",
+  "Single-family folds (brute_force, portscan) cannot establish a benefit from simulator-derived weighting: all of B's replay goes to the remaining mapped family.",
+  "The weights barely vary across fold seeds (brute_force 0.371-0.378): in effect one fixed 37:63 composition.",
+  "Mapped actions are 32,215 of 297,626 red actions (10.8%; 11.4% with the rejected SQLInjection); Impact and DegradeServices make up 61%. The scenario is CAGE 4 scripted red behaviour against a sleeping blue, not a representative real-world attacker population.",
+  "Five seeds: the smallest attainable two-sided Wilcoxon p is 0.0625, so no test reaches 0.05. Effect sizes and intervals are read first; a bootstrap interval over five seeds is coarse.",
+  "A positive or negative classification means only that the interval excludes zero; it is not a claim of practical importance.",
+  "With min_samples_leaf=2, a record and its copy can form a leaf on their own.",
+  "Amendment 1 (G1): B's and B0's seen-fold fits use the fixed default ratio 0.25, not a selected ratio. The degradation comparison sets a held-out fit at its selected ratio against a seen fit at 0.25; the primary contrast (B \u2212 B0 on held-out folds) does not use the seen fold."
+ ]
+}

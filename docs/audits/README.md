@@ -201,3 +201,28 @@ CPU accounting or results.
 
 For the next audit: evidence is copied into the repository as soon as a check finishes, not after the owner's
 decision to commit, so a cleared temporary directory cannot lose it.
+
+## Report step (owner authorization 2026-12-06)
+
+The report step writes the result tables from the recorded fold results. It fits nothing. These files were copied
+into this folder as soon as they were produced.
+
+| File | What it is |
+|---|---|
+| `config_b_pre_report_ledger.csv` | The compute ledger before the report step (534 rows) |
+| `config_b_report_run.log` | The report step's console output. It contains the result figures |
+| `config_b_post_report_results_sha256.txt` | SHA-256 of all 1,040 result files after the report step |
+
+Checks after the report step, run on 2026-12-06:
+- **Ledger:** the 534 earlier rows are unchanged. The 3 new rows have stage `report` and total 210 s of CPU, mostly
+  the dataset load. The final measured total is 34.29 CPU-h, bank included.
+- **Preservation:** of the 1,034 files in `config_b_post_stage5_results_sha256.txt`, only the ledger changed (rows
+  appended), and none was removed.
+- **New files:** exactly the six the report code writes: `results.csv`, `contrasts.csv`, `degradation.csv`,
+  `shortcut_effects.csv`, `selection_inner.csv` and `summary.json`.
+- **Source of the tables:** `results.csv` has 840 rows. Sorted, it is identical to the contents of `folds/`.
+- **Identities:** Config A `25685b84dd83f65c`, Config B `7b900fea59b6cf35`.
+
+`summary.json` names an `exploratory_effects.csv` for the treatment `no_extractor_features`. Those fields are
+inherited from the Phase 1 audit code. The treatment is not part of Config B's protocol, it was not run, and the file
+is not expected (`docs/config-b-results.md`, section 6).
