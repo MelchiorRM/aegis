@@ -1,0 +1,26 @@
+PASS [1] ledger: the 353 rows before stage 4c are unchanged; 103 rows appended
+PASS [1] every appended row is stage 4c
+PASS [1] 100 fit rows, all arm A, by treatment {'remove_matching_signatures': 20, 'no_tcp_window': 20, 'neutralize_missing_markers': 20, 'all_controls': 20, 'missingness_only': 20}
+PASS [1] no fit was recorded twice
+     non-fit row: load and clean the dataset: 65.9 s CPU
+     non-fit row: stage work outside fits: 85.6 s CPU
+     non-fit row: process remainder (start, guard, bank check, exit): 14.4 s CPU
+[1] stage 4c: fits 3.4534 CPU-h by treatment {'remove_matching_signatures': 0.854, 'no_tcp_window': 0.7917, 'neutralize_missing_markers': 0.9153, 'all_controls': 0.7992, 'missingness_only': 0.0932}; outside fits 0.0461; total 3.4994 of ceiling 10.133333
+PASS [1] finished stages ['1', '2a', '2b', '3', '4a', '4b', '4c']
+[1] spent 29.5827 CPU-h (bank included); remaining approved budget 41.917; ratio 0.4561; remaining estimates {'5': 3.564}; projected total 33.15
+PASS [1] below the in-stage stop and within the approved budget
+[1] stage_4c.done (pre-stage projection, issue 33): stage 4c 0.0183; ratio 0.4797; total 26.1016; projected 34.71
+PASS [1] stage_4c.done's bank equals the protocol constant and its stages 1 to 4b equal the ledger
+PASS [1] stage_4c.done's own-stage figure is the dataset load only (issue 33)
+[1] stage 4c finished_utc from 2026-11-28T19:44:24Z to 2026-11-29T03:43:27Z; out-of-order rows: 0
+PASS [2] all 100 audit fold CSVs and 100 accounting files present (5 seeds x 4 held-out families x 5 treatments); missing []
+PASS [2] every audit fold: arm A, seed, treatment, held-out fold, ratio 0 and no replay, 2 rows of the held-out family, replay total = accounting, held-out family never replayed; problems []
+[2] info: 100 of 100 audit folds evaluate the same attack/benign row sets as the stage 1 or 3 A reference fold (row hashes)
+PASS [2] folds/ holds exactly the 75 reference + 100 audit files for each of B, B0 and A (375); unexpected []; determinism/ still empty
+PASS [2] preprocessing fingerprints registered for all 100 audit folds (155 keys in all)
+[3] of 681 files hashed after stage 4b: changed ['./compute_ledger.csv'], removed []
+PASS [3] no stage 4b or earlier output changed or removed, except the ledger (append-only, checked in [1]) and the fingerprint registry
+PASS [3] all 155 fingerprints registered before stage 4c are unchanged
+PASS [4] Config A identity 25685b84dd83f65c
+PASS [4] Config B identity 7b900fea59b6cf35 equals the signed addendum
+POST-STAGE-4C CHECKS: ALL PASSED

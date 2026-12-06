@@ -134,3 +134,70 @@ since the registry is shared across arms. Only the ledger changed among the 480 
 ```
 
 It is meaningful only while the results are in their post-stage-4b state.
+
+## Stages 4c and 5 (owner authorizations 2026-11-29 and 2026-12-02)
+
+Stage 4c is the shortcut audit of arm A: 5 seeds x 4 held-out families x 5 treatments, all at ratio 0 with no
+replay. Stage 5 reruns all 75 reference outer folds into `determinism/` and compares them exactly with the
+originals. The checks cover execution integrity only: the determinism comparison is a test of exact equality, and
+no score is interpreted or compared between arms.
+
+### The original evidence for these two stages was lost, and was rebuilt
+
+Both checks ran and passed on their first run, on 2026-11-29 (stage 4c) and 2026-12-02 (stage 5). Their scripts,
+logs, saved inputs, results snapshots and test logs were kept in a temporary session directory, waiting for the
+owner's decision to commit them. That directory was cleared, apparently by a restart, before they were copied
+here (found 2026-12-06). The results in `results/config_b` were not affected. What is here was rebuilt as
+follows, and each file says in its name whether it is reconstructed or reproduced.
+
+- **The results are unchanged since the checks ran.** All 1,034 result files are present. The 680 files of the
+  post-stage-4b snapshot other than the ledger are byte-identical to `config_b_post_stage4b_results_sha256.txt`.
+- **Pre-stage ledgers (`..._ledger_reconstructed.csv`):** the ledger is append-only. Cutting the current ledger to
+  its first 353 rows reproduces the ledger hash in `config_b_post_stage4b_results_sha256.txt` byte for byte
+  (`b87dcce1...`), which confirms the method. The pre-stage-4c ledger is those 353 rows, and the pre-stage-5
+  ledger is the first 456 rows. Row 456 is the last stage 4c row and row 457 the first stage 5 row.
+- **Pre-stage fingerprint registry:** the registry has not changed since stage 4b. Its hash equals the one in
+  `config_b_post_stage4b_results_sha256.txt` (`8865e219...`). So the copies taken before stages 4c and 5 were
+  byte-identical to `config_b_pre_stage4b_fingerprints.json`, which serves for both.
+- **Post-stage-4c snapshot (`config_b_post_stage4c_results_sha256_reconstructed.txt`):** a copy of the results
+  was made in a scratch directory, with stage 5's outputs removed (`determinism/`, the 75 `determinism__`
+  accounting files, `stage_5.done` and `determinism.json`) and the ledger cut to 456 rows. Its 882 files were
+  hashed. The original snapshot also had 882 files.
+- **Check scripts:** `config_b_poststage4c_check.py` was regenerated from `config_b_poststage4b_check.py` with
+  the same edits as the original. `config_b_poststage5_check.py` was recreated word for word from the original.
+- **Check logs (`..._check_reproduced.log`):** the stage 4c check was run against the rebuilt post-stage-4c state,
+  and the stage 5 check against the current results. Both logs match the original terminal output line for line:
+  every figure, timestamp and result.
+- **Test suite:** the original logs (218 passed after stage 4c, in 507 s, and after stage 5, in 813 s) were
+  lost. The suite was run again on 2026-12-06 on the current state: `config_b_post_stage5_full_test_suite_rerun.log`.
+- **Post-stage-5 snapshot (`config_b_post_stage5_results_sha256.txt`):** taken again on 2026-12-06 from the
+  current results (1,034 files). The original also had 1,034 files. It is the baseline for checking the `report`
+  step, which writes the result tables.
+
+| File | What it is |
+|---|---|
+| `config_b_pre_stage4c_ledger_reconstructed.csv` | The ledger before stage 4c (353 rows), rebuilt as above |
+| `config_b_poststage4c_check.py` | The post-stage-4c check, regenerated |
+| `config_b_poststage4c_check_reproduced.log` | Its output on the rebuilt post-stage-4c state: all checks passed |
+| `config_b_post_stage4c_results_sha256_reconstructed.txt` | SHA-256 of the 882 result files of the rebuilt post-stage-4c state |
+| `config_b_pre_stage5_ledger_reconstructed.csv` | The ledger before stage 5 (456 rows), rebuilt as above |
+| `config_b_poststage5_check.py` | The post-stage-5 check, recreated |
+| `config_b_poststage5_check_reproduced.log` | Its output: all checks passed, including `determinism.json` (240 rows, 0 differences) and its independent recomputation |
+| `config_b_post_stage5_results_sha256.txt` | SHA-256 of all 1,034 result files after stage 5 |
+| `config_b_post_stage5_full_test_suite_rerun.log` | The full test suite, run again on 2026-12-06 |
+
+Stage 4c's long wall-clock span (a suspension of the VM) is issue 35 in `docs/issue_history.md`. It did not affect
+CPU accounting or results.
+
+### How to rerun the checks
+
+```
+# Stage 5, against the current results:
+.venv/bin/python -I docs/audits/config_b_poststage5_check.py \
+    docs/audits/config_b_post_stage4c_results_sha256_reconstructed.txt \
+    docs/audits/config_b_pre_stage5_ledger_reconstructed.csv docs/audits/config_b_pre_stage4b_fingerprints.json
+# Stage 4c: only against a post-stage-4c state, rebuilt as above, run from the directory that holds it.
+```
+
+For the next audit: evidence is copied into the repository as soon as a check finishes, not after the owner's
+decision to commit, so a cleared temporary directory cannot lose it.

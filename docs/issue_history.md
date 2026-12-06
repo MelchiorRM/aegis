@@ -356,6 +356,26 @@ document or record it rests on. Failed runs stay preserved and are never reinter
 - **For the next experiment version:** record a monotonic sequence number or `time.monotonic_ns()` beside
   `finished_utc`, so the order of ledger rows never depends on the wall clock.
 
+### 35. A 6.8-hour suspension of the VM during stage 4c (WSL2; operational, no effect on results)
+- **What happened (found 2026-11-29, post-stage-4c check):** stage 4c spans 19:44:24Z to 03:43:27Z by
+  `finished_utc`, about 8 hours, against about 1.5 hours for stages 4a and 4b. Between two consecutive ledger
+  rows, 20:32:39Z and 03:24:42Z, 24,615 s passed on the wall clock that no row accounts for.
+- **Cause:** the WSL VM was suspended and later resumed, most likely because the Windows host slept. The fit that
+  spans the gap (`A:neutralize_missing_markers:holdout:brute_force:seed3`) records 108 s of wall time on
+  `time.perf_counter` and 291 s of CPU, in line with the other fits. The stage's time outside fits (4,129 s of
+  wall time) is in line with stages 3, 4a and 4b (5,111 s, 6,750 s and 5,186 s). So the monotonic clock did not
+  advance during the gap, and no process ran.
+- **What is not affected:**
+  - CPU comes from `rusage`, which does not count a suspension: stage 4c used 3.499 CPU-h, under its 4.86 CPU-h
+    estimate;
+  - the stop rules read CPU, not wall time;
+  - every post-stage-4c check passed, including the ledger order (no out-of-order rows).
+  Only the stage's wall-clock span is longer.
+- **Decision (owner, 2026-12-06):** recorded as an operational finding. The signed experiment is not changed.
+- **For the next experiment version:** keep the host awake during a stage (for example, a power request held for
+  the run), and record `time.monotonic_ns()` beside `finished_utc` (see issue 34), so a suspension shows in the
+  ledger itself.
+
 ## Recurring lessons
 1. **Exact reproduction first.** Rerun before reporting, and treat thread order, library versions and indices as
    suspects.

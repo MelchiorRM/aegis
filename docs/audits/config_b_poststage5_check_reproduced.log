@@ -1,0 +1,28 @@
+PASS [1] ledger: the 456 rows before stage 5 are unchanged; 78 rows appended
+PASS [1] every appended row is stage 5
+PASS [1] 75 fit rows, by arm {'A': 25, 'B': 25, 'B0': 25}
+PASS [1] no fit was recorded twice
+     non-fit row: load and clean the dataset: 221.8 s CPU
+     non-fit row: stage work outside fits: 206.2 s CPU
+     non-fit row: process remainder (start, guard, bank check, exit): 82.6 s CPU
+[1] stage 5: fits 4.5017 CPU-h by arm {'A': 1.479, 'B': 1.6595, 'B0': 1.3632}; outside fits 0.1418; total 4.6435 of ceiling 7.814255
+PASS [1] finished stages ['1', '2a', '2b', '3', '4a', '4b', '4c', '5']: every registered stage
+[1] spent 34.2262 CPU-h (bank included); remaining approved budget 37.274; measured by stage {'1': 0.3396, '2a': 3.4456, '2b': 5.3787, '3': 4.0912, '4a': 5.1543, '4b': 4.4359, '4c': 3.4994, '5': 4.6435}
+PASS [1] within the approved budget and below the in-stage stop
+[1] stage_5.done (pre-stage projection, issue 33): stage 5 0.0616; total 29.6443; projected 33.21
+PASS [1] stage_5.done's bank equals the protocol constant and its stages 1 to 4c equal the ledger
+PASS [1] stage_5.done's own-stage figure is the dataset load only (issue 33)
+[1] stage 5 finished_utc from 2026-12-02T06:15:38Z to 2026-12-02T07:50:43Z; out-of-order rows: 0
+PASS [2] determinism/ holds exactly the 75 reference outer folds (75); missing []; unexpected []
+PASS [2] all 75 rerun accounting files present; missing []
+[2] info: 75 of 75 rerun accounting files are identical to the original fold's (ratio, replay counts, weights); differing []
+PASS [2] determinism.json equals a fresh recomputation from folds/ and determinism/
+[2] determinism.json: passed True; rows original 240, rerun 240; differences 0
+PASS [2] the determinism check passed: every recorded column except timing matches exactly, on every row
+[3] of 882 files hashed after stage 4c: changed ['./compute_ledger.csv'], removed []
+PASS [3] no stage 4c or earlier output changed or removed, except the ledger (append-only, checked in [1]) and the fingerprint registry
+PASS [3] all 155 fingerprints registered before stage 5 are unchanged (155 now)
+PASS [3] no result tables written: the report step has not run
+PASS [4] Config A identity 25685b84dd83f65c
+PASS [4] Config B identity 7b900fea59b6cf35 equals the signed addendum
+POST-STAGE-5 CHECKS: ALL PASSED
