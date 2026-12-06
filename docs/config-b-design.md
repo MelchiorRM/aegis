@@ -835,4 +835,4 @@ CPU-h. The determinism rerun reproduced every reference outer fold exactly, and 
   practically meaningful gain against size-proportional replay or no replay. The one distinguishable difference
   (`dos`, +0.07 percentage points) is negligible.
 - **Audit evidence:** `docs/audits/`.
-- **Decisions and next steps:** `docs/decisions/config-b-closure.md` (Document A), pending owner approval.
+- **Decisions and next steps:** `docs/decisions/config-b-closure.md` (Document A), approved by the owner on 2026-12-06.

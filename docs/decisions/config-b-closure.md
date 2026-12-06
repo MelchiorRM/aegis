@@ -3,9 +3,8 @@
 **Document A, engineering decision record.** It records what follows from Config B for the Aegis architecture and
 the next work. The evidence is in Document B, `docs/config-b-results.md`.
 
-- **Status: PENDING OWNER APPROVAL.** Sections 1 and 2 restate decisions already in force. The component decisions
-  (section 3), the gates (sections 4 and 5) and the roadmap (section 6) are proposals. None is authorized until the
-  owner approves it here.
+- **Status: APPROVED by the owner on 2026-12-06,** sections 3 to 8 as written. Sections 1 and 2 restate decisions
+  already in force. The headings below still say "proposed", as written when the owner approved them.
 - **Date:** 2026-12-06.
 - **Governing principle (vision, 2026-11-09):** experiments decide the architecture. Aegis puts scientifically valid
   simulation and measurable defensive impact before increasingly complex learning algorithms.
@@ -125,12 +124,12 @@ outcome metric is trusted only when they hold.
 |---|---|
 | Audit evidence for every stage and the report step, in `docs/audits/` | Done (this change) |
 | Document B, `docs/config-b-results.md` | Done (this change) |
-| Document A, this record | Written. Sections 3 to 8 pending owner approval |
+| Document A, this record | Done. Sections 3 to 8 approved by the owner, 2026-12-06 |
 | Status in `docs/config-b-design.md` | Done (this change) |
 | Status in `README.internal.md` (not tracked) | Done (this change) |
 | Signed experiment unchanged (code, configuration, identity) | Verified before commit |
 
 ## Approval
-- [ ] Owner approves sections 3 to 8 as written, or with the changes recorded here.
+- [x] Owner approves sections 3 to 8 as written, or with the changes recorded here.
 
-Approved by: ______________________ Date: ____________
+Approved by: MelchiorRM (owner), sections 3 to 8 as written. Date: 2026-12-06
