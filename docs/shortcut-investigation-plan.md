@@ -53,12 +53,30 @@ depends on portscan rows being in training (`results/config_a_artifacts_improved
   so about 4 to 6 CPU-h. The estimate is replaced by a measured calibration before registration.
 
 ### S3. Independent data
-- No independent dataset with this schema is available without touching protected data:
-  - the original CICIDS2017 release is the same capture, processed by an older extractor, so it is not independent;
-  - UNSW-NB15 has window columns (`swin`, `dwin`) with different semantics;
-  - CSE-CIC-IDS2018 is the Phase 5 external dataset and stays untouched until every compared configuration is frozen.
-- Proposed: S3 reports the original-release comparison as a cross-extractor check, not as independent validation,
-  and records independent validation as open until Phase 5. The owner decides (section 7).
+- **Verified 2026-12-19 (owner request).** The original statement, that no independent dataset with this schema
+  exists without touching protected data, was **wrong**. One candidate exists (CIC-DDoS2019, below). Checked:
+  - **Original CICIDS2017:** same capture, older extractor. Not independent. Confirmed.
+  - **Other re-extractions of CICIDS2017** (for example LycoS-IDS2017, or the CNS 2022 relabelling): same capture.
+    Not independent.
+  - **UNSW-NB15:** `swin` and `dwin` hold only 0 or 255 in the local training file (95,395 and 79,935 rows of
+    `swin`, with 1 row each of 31 and 232). They are not first-packet window sizes, so the semantics differ.
+    Confirmed locally.
+  - **CSE-CIC-IDS2018**, and its re-extractions (Improved CSE-CIC-IDS2018, LycoS-Unicas-IDS2018): the Phase 5
+    capture. They stay closed until every compared configuration is frozen. Confirmed.
+  - **CIC-DDoS2019 (new candidate):** a separate CIC capture from 2019 (January and March days). Its CSVs come
+    from CICFlowMeter-V3 and include `Init_Win_bytes_forward` and `Init_Win_bytes_backward`. A PortScan was run
+    on the testing day, though the published model excluded it from evaluation.
+    - **Caveats:** same institute and tooling (partly independent, not a different organization); the older V3
+      extractor, whose window and flow-termination behaviour may differ from the improved one; families mostly
+      DDoS reflection (UDP); sources disagree on how much benign traffic is included; a known re-save fault (index
+      column, rewritten timestamps). None of this has been checked on the files, which are not on disk.
+    - It is not named in any Aegis pre-registration, so using it touches no protected data. Downloading and
+      reading it needs owner approval.
+- **Options for decision 3:**
+  1. **CIC-DDoS2019 as a partly independent check** of the portscan window dependence: first a descriptive S1-style
+     pass (zero causes, nmap values, RST replies), and model fits only under S2's identity with an amendment.
+  2. The cross-extractor check on the original release only, with independent validation open until Phase 5.
+  3. Both.
 
 ## 4. Constraints
 - Config A (`25685b84dd83f65c`) and Config B (`7b900fea59b6cf35`) stay frozen. S2 is a new configuration with its own
@@ -89,7 +107,11 @@ Until all six hold, no detector is described as robust (decision record, section
 ## 7. Decisions needed from the owner
 1. Approve this plan, or change it.
 2. May S1 start on approval? It fits nothing and reads only development data that is already fully used.
-3. S3: accept the cross-extractor check plus "independent validation open until Phase 5", or name another dataset.
+3. S3: choose among the options in S3 (CIC-DDoS2019, the cross-extractor check, or both). The original wording was
+   corrected on 2026-12-19, after verification found CIC-DDoS2019.
 4. S2 needs its own pre-registration and compute approval later, after S1. Nothing in S2 runs before that.
 
 **Recorded (owner, 2026-12-06):** 1, approved as written; 2, S1 starts on approval; 3, open; 4, unchanged.
+
+**Recorded (owner, 2026-12-19):** S1 findings approved (`docs/shortcut-s1-findings.md`). S2 pre-registration to be
+drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above; decision 3 is still open.
