@@ -1,0 +1,22 @@
+{
+ "title": "Shortcut investigation S2: TCP window ablation baseline",
+ "document": "docs/preregistration/shortcut_s2.md",
+ "revision": 2,
+ "status": "registered",
+ "registered_by": "MelchiorRM",
+ "registered_utc": "2026-12-19T08:53:08Z",
+ "registered_note": "Recorded by Claude on the owner's instruction, \"record the approval for S2\".",
+ "amendments": [],
+ "identity_addendum": {
+  "s2_identity": null,
+  "signed_by": null,
+  "signed_utc": null
+ },
+ "stage_authorizations": [],
+ "compute_approvals": [],
+ "implementation_authorized": {
+  "by": "MelchiorRM",
+  "utc": "2026-12-19T12:08:46Z",
+  "note": "\"start S2 implementation\" (2026-12-19); calibration and runs not authorized"
+ }
+}

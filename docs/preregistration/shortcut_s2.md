@@ -1,6 +1,6 @@
 # Pre-registration: shortcut investigation S2, TCP window ablation baseline
 
-**Status: DRAFT, revision 1 (2026-12-19). Not registered.** It becomes binding when the owner signs it (section 11).
+**Status: REGISTERED** (owner, 2026-12-19T08:53:08Z). Revision 2 of 2026-12-19. Binding from the signature below.
 Signing freezes the variants, the outcome and the analysis. It authorizes neither implementation nor compute, which
 need separate approval (section 10).
 
@@ -13,7 +13,8 @@ Sources: the approved plan (`docs/shortcut-investigation-plan.md`, S2) and the a
 - CSE-CIC-IDS2018 stays closed, and so does every re-extraction of it.
 - No Phase 1 or Config B verdict is revised. S2's results are reported beside them.
 - The superseded exploratory run stays unread.
-- S3 (decision 3) is not decided here.
+- S3 is decided in the plan (decision 3, both options), not here. Fits on CIC-DDoS2019, if any, need an amendment to
+  this document.
 
 ## 1. Questions
 - **Q3 (plan):** how much held-out-family recall each family loses without the window columns, and how much of
@@ -147,4 +148,48 @@ Each applies per family. A result outside these readings is reported as it is, w
 4. Then: authorize implementation of `src/aegis/shortcut_s2/` with tests (synthetic data), and the calibration run.
    The full run is authorized separately after the identity addendum.
 
-Signature: `registered_by` ____ `registered_utc` ____
+**Recorded (owner, 2026-12-19):** 1, approved, V5 and V6 included; 2, approved; 3, approved. Decision 4
+(implementation and calibration) is not yet authorized.
+
+Revision history: revision 1, first draft; revision 2, records decisions 1 to 3, with no change to the protocol.
+
+Signature: `registered_by` project owner (MelchiorRM) `registered_utc` 2026-12-19T08:53:08Z (recorded by Claude on the owner's
+instruction, "record the approval for S2").
+
+After signing, any change is a dated amendment with a reason, made before the stage it affects.
+
+## Implementation record (2026-12-19; not a protocol change)
+Implementation authorized by the owner ("start S2 implementation", recorded 2026-12-19T12:08:46Z in
+`shortcut_s2.json`). Calibration and runs are not authorized.
+
+- **Code:** `src/aegis/shortcut_s2/` (`protocol.py`, `variants.py`, `experiment.py`, `analysis.py`,
+  `identity.py`). Config A's code is imported, never modified. Tests: `tests/test_shortcut_s2.py`, synthetic data
+  only.
+- **Registration record:** `docs/preregistration/shortcut_s2.json`. The identity addendum and every stage
+  authorization are empty, so `identity.authorization` refuses every stage (a test checks this).
+- **Where the code had to interpret the protocol:**
+  1. Each fold uses Config A's capped training rows for the held-out fold (`holdout_fold`), as the artifact audit's
+     reference does. No signature removal.
+  2. Roles: "train" covers the fitted rows; "eval" covers validation (the threshold), test and raw rows. V5
+     neutralizes only "train", so validation and test keep their zeros. V6 neutralizes only "eval" and re-scores
+     V0's model, whose imputer holds the median of V0's unneutralized training rows.
+  3. Indicators are 0/1 float32 columns appended after the other features. They are computed from the original
+     columns before any window value is dropped or neutralized.
+  4. V4 and V1 give exactly the features of `artifacts.treat_frame` for `neutralize_missing_markers` (marker 0)
+     and `no_tcp_window`, which a test checks.
+  5. Calibration saves V0's seed-0 folds, which `main` then skips. V6 needs those models, so `main` refits them once
+     more (4 fits, timed, not saved). Fits in total: 120 + 4 + 40 (rerun) = 164.
+  6. CPU is measured with `time.process_time` per fold, which includes every thread of the process. The run stops
+     before a fold once the ledger reaches the stop (12 CPU-h unless the owner approves another).
+  7. The replication check reads `results/config_b/results.csv`, arm A, fold `holdout`, and compares raw recall,
+     deduplicated recall, overlap-excluded recall, AUC, raw FPR and both row hashes.
+  8. The determinism check compares every column except `fit_seconds` and `cpu_seconds`.
+- **Identity:** printed by `python -m aegis.shortcut_s2.identity`. It goes into the identity addendum, which the
+  owner signs before any stage is authorized.
+  - At implementation (2026-12-19): **`f7b02bc4e5d4c21c`**, Config A `25685b84dd83f65c` (matches the frozen
+    identity). Any change to an S2 file or a reused file changes it.
+- **Tests:** `tests/test_shortcut_s2.py` 18 passed. Full suite 236 passed after the three notebooks were rebuilt.
+  They embed the whole package source, so a new package makes them stale (4 failures before the rebuild, as when
+  Config B was added).
+- **Not yet built:** the self-contained S2 notebook for the run on a larger machine (project working rule). It is
+  built with the calibration authorization, from the code at the signed identity.
