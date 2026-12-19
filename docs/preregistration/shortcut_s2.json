@@ -56,10 +56,10 @@
     "calibration"
    ],
    "s2_identity": "700c5d785267f742",
-   "scope": "calibration only (seed 0, reference variant, the 4 held-out families); main and rerun are not authorized and need a separate authorization after the calibration result; under the registered stop of 12 CPU-h; on a machine with more than 12 GB of RAM (section 10)",
+   "scope": "calibration only (seed 0, reference variant, the 4 held-out families); main and rerun are not authorized and need a separate authorization after the calibration result; under the registered stop of 12 CPU-h; on the local machine (section 10)",
    "authorized_by": "MelchiorRM",
    "authorized_utc": "2026-12-19T15:48:07Z",
-   "note": "\"yes\" to signing the new addendum and a new calibration-only authorization (2026-12-19), after the calibration fix; recorded by Claude on the owner's instruction"
+   "note": "\"yes\" to signing the new addendum and a new calibration-only authorization (2026-12-19), after the calibration fix; recorded by Claude on the owner's instruction; scope edited 2026-12-19 with section 10 (owner's decision): 'on a machine with more than 12 GB of RAM' became 'on the local machine'"
   }
  ],
  "compute_approvals": [],

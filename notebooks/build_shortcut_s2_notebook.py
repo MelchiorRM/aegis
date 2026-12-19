@@ -41,7 +41,8 @@ improved CICIDS2017 release. Each stage refuses to start unless:
 
 Which stages are authorized is printed by the registration-record cell below; the guard decides.
 
-**Before you start:** a machine with more than 12 GB of RAM. Put the improved CICIDS2017 release (`monday.csv` to
+**Before you start:** S2 is registered to run on the local machine, as Config B ran (section 10); keep the host
+from sleeping during a stage. Put the improved CICIDS2017 release (`monday.csv` to
 `friday.csv`) under `DATA_ROOT`, as for the Config A run. UNSW-NB15 is not needed.
 
 **Running it:** set `STAGE` in the settings cell (default `calibration`) and use *Run all*. Keep the same
@@ -96,8 +97,8 @@ ENVIRONMENT = (base.ENVIRONMENT
                .replace("AE_DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'\n", "")
                .replace("print(f'torch        {torch.__version__}')\n", "")
                .replace("print(f'ae_device    {AE_DEVICE}')\n", "")
-               .replace("lower MAX_TRAIN_PER_FAMILY '\n          'and use a new OUTPUT_DIR.", "use a larger machine; "
-                        "S2 settings are registered and must not be lowered.'\n          '"))
+               .replace("lower MAX_TRAIN_PER_FAMILY '\n          'and use a new OUTPUT_DIR.", "S2 settings are registered "
+                        "and must not be lowered; Config B ran this workload at about 7 GB.'\n          '"))
 for _gone in ("torch", "AE_DEVICE"):
     if _gone in DEPENDENCIES + ENVIRONMENT:
         raise ValueError("The base dependency or environment cell changed; review the torch removal")

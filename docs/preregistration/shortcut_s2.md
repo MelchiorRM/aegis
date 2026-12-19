@@ -137,8 +137,14 @@ Each applies per family. A result outside these readings is reported as it is, w
 - Config B's stage 4c measured 3.50 CPU-h for about 100 fits on the same data and scorer (plan, S2). So: 120
   fits ≈ 4.2 CPU-h, plus the rerun of V0 and V3 (40 fits ≈ 1.4 CPU-h) and V6's re-scoring (small). **Planning
   estimate: about 6 CPU-h**, with a proposed stop at 12 CPU-h (2×).
-- Where: per the project's working rule, on a machine with more than 12 GB of RAM, through a self-contained
-  notebook that the owner runs. The WSL machine (about 7 GB) runs only tests on synthetic data.
+- Where: the local machine (WSL2, about 7 GB of RAM, 8 CPUs), no GPU, no cloud, as Config B ran (Config B
+  pre-registration, "Machine"). Config B loaded the same release and fitted the same Random Forest there, and the
+  planning estimate above was measured there. Stages run through `python -m aegis.shortcut_s2.experiment` or
+  the self-contained notebook; the host must not sleep during a stage (Config B issue 35).
+  - *Edited in place by the owner's decision, 2026-12-19, before any real-data fit.* It read: "per the project's
+    working rule, on a machine with more than 12 GB of RAM, through a self-contained notebook that the owner
+    runs. The WSL machine (about 7 GB) runs only tests on synthetic data." That rule was copied from the
+    project's general rule and missed Config B's local exception. No code, identity or other protocol term changes.
 - Calibration: 1 seed × 4 families × V0, timed, before authorization.
 
 ## 11. Decisions needed from the owner, and signature
