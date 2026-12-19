@@ -1,7 +1,7 @@
 # Shortcut investigation plan: TCP window features on improved CICIDS2017
 
-**Status: APPROVED by the owner on 2026-12-06, and S1 authorized to start.** Decision 3 (S3's independent data) is
-still open, and S2 needs its own pre-registration and compute approval (section 7). Phase 2, step 2 of the approved
+**Status: APPROVED by the owner on 2026-12-06, and S1 authorized to start.** Decision 3 (S3) was decided on
+2026-12-19 (both), and S2 needs its own pre-registration and compute approval (section 7). Phase 2, step 2 of the approved
 decision record (`docs/decisions/config-b-closure.md`, section 4, item 1). That record requires written acceptance
 criteria before work on a gate starts: they are in section 6.
 
@@ -72,7 +72,18 @@ depends on portscan rows being in training (`results/config_a_artifacts_improved
       column, rewritten timestamps). None of this has been checked on the files, which are not on disk.
     - It is not named in any Aegis pre-registration, so using it touches no protected data. Downloading and
       reading it needs owner approval.
-- **Options for decision 3:**
+- **Decided (owner, 2026-12-19): both.** S3 runs in two parts. Neither fits a model:
+  - **S3a, cross-extractor check (original release, `data/cicids2017`, on disk).** The local files are the version
+    without identifiers: no `Protocol`, no IPs, only a flow-level `RST Flag Count`, and -1 for an unobserved window.
+    Per family: the share of -1, of 0 and of the S1 key values (1024, 29200, 8192 and the nmap probe values), and
+    the share of zeros with an RST. Rows cannot be linked to the improved release, so the comparison is between
+    distributions, not row by row. It checks the extractor, not independence.
+  - **S3b, CIC-DDoS2019 descriptive pass.** The same measures as S1, where its columns allow. It needs the files
+    first. UNB's download page asks for a registration form, which the owner fills in; Claude does not. Before
+    anything is computed: the files' hashes, the column check and the known re-save fault.
+  - **Fits** on CIC-DDoS2019, if S3b shows they make sense, only through a signed amendment to the S2
+    pre-registration.
+- **Options that were offered for decision 3:**
   1. **CIC-DDoS2019 as a partly independent check** of the portscan window dependence: first a descriptive S1-style
      pass (zero causes, nmap values, RST replies), and model fits only under S2's identity with an amendment.
   2. The cross-extractor check on the original release only, with independent validation open until Phase 5.
@@ -114,4 +125,6 @@ Until all six hold, no detector is described as robust (decision record, section
 **Recorded (owner, 2026-12-06):** 1, approved as written; 2, S1 starts on approval; 3, open; 4, unchanged.
 
 **Recorded (owner, 2026-12-19):** S1 findings approved (`docs/shortcut-s1-findings.md`). S2 pre-registration to be
-drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above; decision 3 is still open.
+drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above.
+
+**Recorded (owner, 2026-12-19):** S2 decisions 1 to 3 approved; decision 3 of this plan: both (S3a and S3b). S2 pre-registration signed 2026-12-19T08:53:08Z (revision 2); implementation and compute not yet authorized.
