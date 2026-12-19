@@ -128,3 +128,5 @@ Until all six hold, no detector is described as robust (decision record, section
 drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above.
 
 **Recorded (owner, 2026-12-19):** S2 decisions 1 to 3 approved; decision 3 of this plan: both (S3a and S3b). S2 pre-registration signed 2026-12-19T08:53:08Z (revision 2); implementation and compute not yet authorized.
+
+**Recorded (owner, 2026-12-19):** S2 identity addendum signed for `f7b02bc4e5d4c21c` (2026-12-19T14:09:48Z); stage authorization 1 covers calibration only. Main and rerun need a separate authorization after the calibration result.

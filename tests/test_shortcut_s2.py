@@ -340,8 +340,9 @@ def test_guard_is_default_deny(tmp_path):
         {"stop_at_cpu_hours": 20.0}
 
 
-def test_the_committed_registration_allows_no_stage():
-    for stage in protocol.STAGES:
+def test_the_committed_registration_allows_only_calibration():
+    assert identity.authorization("calibration") == {"stop_at_cpu_hours": protocol.STOP_AT}
+    for stage in ("main", "rerun", "report"):
         with pytest.raises(PermissionError):
             identity.authorization(stage)
 

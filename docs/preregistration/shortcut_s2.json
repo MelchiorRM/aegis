@@ -8,11 +8,48 @@
  "registered_note": "Recorded by Claude on the owner's instruction, \"record the approval for S2\".",
  "amendments": [],
  "identity_addendum": {
-  "s2_identity": null,
-  "signed_by": null,
-  "signed_utc": null
+  "status": "signed",
+  "s2_identity": "f7b02bc4e5d4c21c",
+  "command": "python -m aegis.shortcut_s2.identity",
+  "rule": "first 16 hex of sha256 over the sorted-key JSON of the components below",
+  "components": {
+   "config_a": "25685b84dd83f65c",
+   "s2_sha256": {
+    "shortcut_s2/__init__.py": "c3a97194551f7000009d6e63e187757de42c72602cf1e0907a8fdf538e9acdb6",
+    "shortcut_s2/analysis.py": "bfe44084e7b1e9b606c6665825660d859681d573bc4e75f70337c3ecce67cec2",
+    "shortcut_s2/experiment.py": "92f34b89272a79429a1369628072ec4f59217446d577ff0c93e44b3d93881b0b",
+    "shortcut_s2/identity.py": "3730b8a9d4d780abcf78b725ebd4d1d20559c89204280370dabec35b50463f45",
+    "shortcut_s2/protocol.py": "003dc1fb3914f11b4f4b493b15d02df7d8b3e523cab5a24d52a96d98f4e62950",
+    "shortcut_s2/variants.py": "bcb305464debbd85990573cc7e8250223f3b53ce3ca2134fa89518cae769c316"
+   },
+   "reused_sha256": {
+    "experiments/artifacts.py": "ca61aac645c2b3037c60d630aab4e04c6a4edad97847ac623eed7efde6a078de",
+    "experiments/baseline.py": "b627cd48886afc697a0e8a09195d659b3dea50d2cf1c5e4dd2a0f31dfbc0bb38"
+   },
+   "protocol_constants_sha256": "61f2e0765908c0c320a4f8e8cf5996d0196daea2a0aa0a5d76bda29b9a68e794"
+  },
+  "tests": {
+   "data": "synthetic only; not real-data validation",
+   "shortcut_s2": "tests/test_shortcut_s2.py 18 passed",
+   "full_suite": "236 passed (after rebuilding the three notebooks)"
+  },
+  "records_hashes_only": true,
+  "signed_by": "MelchiorRM",
+  "signed_utc": "2026-12-19T14:09:48Z"
  },
- "stage_authorizations": [],
+ "stage_authorizations": [
+  {
+   "number": 1,
+   "stages": [
+    "calibration"
+   ],
+   "s2_identity": "f7b02bc4e5d4c21c",
+   "scope": "calibration only (seed 0, reference variant, the 4 held-out families); main and rerun are not authorized and need a separate authorization after the calibration result; under the registered stop of 12 CPU-h",
+   "authorized_by": "MelchiorRM",
+   "authorized_utc": "2026-12-19T14:09:48Z",
+   "note": "\"sign the identity addendum and authorize calibration\" (2026-12-19); recorded by Claude on the owner's instruction"
+  }
+ ],
  "compute_approvals": [],
  "implementation_authorized": {
   "by": "MelchiorRM",
