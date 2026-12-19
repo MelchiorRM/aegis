@@ -187,9 +187,21 @@ Implementation authorized by the owner ("start S2 implementation", recorded 2026
 - **Identity:** printed by `python -m aegis.shortcut_s2.identity`. It goes into the identity addendum, which the
   owner signs before any stage is authorized.
   - At implementation (2026-12-19): **`f7b02bc4e5d4c21c`**, Config A `25685b84dd83f65c` (matches the frozen
-    identity). Any change to an S2 file or a reused file changes it.
+    identity). Any change to an S2 file or a reused file changes it. Signed 2026-12-19T14:09:48Z; superseded
+    by the fix below before any real-data fit.
+  - After the calibration fix (2026-12-19): **`700c5d785267f742`**. Only `shortcut_s2/experiment.py` changed;
+    the protocol constants and the reused files are identical. Its addendum is a draft until the owner signs it,
+    and calibration needs a new authorization after that signature.
 - **Tests:** `tests/test_shortcut_s2.py` 18 passed. Full suite 236 passed after the three notebooks were rebuilt.
   They embed the whole package source, so a new package makes them stale (4 failures before the rebuild, as when
   Config B was added).
-- **Not yet built:** the self-contained S2 notebook for the run on a larger machine (project working rule). It is
-  built with the calibration authorization, from the code at the signed identity.
+- **Notebook:** `notebooks/shortcut_s2.ipynb` (built by `notebooks/build_shortcut_s2_notebook.py`, 2026-12-19,
+  after the calibration authorization). It embeds the package source and the committed registration record, runs
+  one stage (`STAGE`, default `calibration`) and refuses any stage the embedded record does not authorize for the
+  current identity. A later authorization needs a rebuild; a test checks the notebook is current.
+- **Fix after signing (found 2026-12-19, before any real-data fit):** the calibration's `cpu_seconds_per_fit` was
+  the mean of every ledger row of the stage, and the data-loading step is recorded under the stage name, so the
+  projection for main and rerun counted the load as a fifth fit and came out too high. It now averages the
+  reference fits only (`seed0:reference:*`). Not a protocol change: section 10 asks for the fits to be timed. A
+  runner test adds a one-hour load row and checks the mean is over the four fits; it fails on the earlier code.
+  The fix changes the identity, so the signed addendum and authorization 1 no longer authorize anything.

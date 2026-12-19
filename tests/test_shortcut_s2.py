@@ -175,8 +175,12 @@ def test_full_run_on_synthetic_data(tmp_path, monkeypatch):
     r = runner(tmp_path)
     with pytest.raises(StopRun, match="needs"):
         r.run_stage("main")
-    r.run_stage("calibration")
+    r.ledger.record("calibration", "load, clean and check the dataset", 3600.0, 3600.0)  # as main() records it
+    calibration = r.run_stage("calibration")
     assert len(fits) == 4  # seed 0, V0, four families
+    ledger = pd.read_csv(r.ledger.path)
+    fit_cpu = ledger[ledger["label"].str.startswith("seed0:reference:")]["cpu_seconds"]
+    assert len(fit_cpu) == 4 and calibration["cpu_seconds_per_fit"] == pytest.approx(fit_cpu.mean())
     r.run_stage("main")
     # 6 fitted variants x 4 families x 2 seeds, minus the 4 calibration fits, plus 4 V0 refits for V6 at seed 0.
     assert len(fits) == 4 + (6 * 4 * 2 - 4) + 4
@@ -340,9 +344,10 @@ def test_guard_is_default_deny(tmp_path):
         {"stop_at_cpu_hours": 20.0}
 
 
-def test_the_committed_registration_allows_only_calibration():
-    assert identity.authorization("calibration") == {"stop_at_cpu_hours": protocol.STOP_AT}
-    for stage in ("main", "rerun", "report"):
+def test_the_committed_registration_allows_no_stage():
+    # The addendum for the current identity is unsigned (the signed one names a superseded identity), and
+    # authorization 1 predates any new signature. Update this when the owner signs and authorizes again.
+    for stage in protocol.STAGES + ("report",):
         with pytest.raises(PermissionError):
             identity.authorization(stage)
 
@@ -355,3 +360,61 @@ def test_identity_covers_every_file_and_constant(monkeypatch):
     assert identity.digest() != before
     public = {n for n in dir(protocol) if n.isupper() and n not in ("ROOT", "REGISTRATION", "FITTED_VARIANTS")}
     assert public <= set(identity.CONSTANTS)
+
+
+# ----- the self-contained notebook -----
+
+def _notebook_builder():
+    import importlib.util
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("build_shortcut_s2_notebook",
+                                                  root / "notebooks" / "build_shortcut_s2_notebook.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_notebook_is_current():
+    # If this fails, run: .venv/bin/python notebooks/build_shortcut_s2_notebook.py
+    import nbformat
+
+    builder = _notebook_builder()
+    committed = nbformat.read(builder.OUTPUT, as_version=4)
+    assert [c.source for c in committed.cells] == [c.source for c in builder.build().cells]
+    assert all(not cell.get("outputs") for cell in committed.cells if cell.cell_type == "code")
+
+
+@pytest.mark.parametrize("stage,allowed", [("calibration", False), ("main", False)])
+def test_notebook_guard_follows_the_committed_record(tmp_path, monkeypatch, stage, allowed):
+    """Runs the notebook up to the guard on small CSV files: the embedded source and record must authorize
+    the stages the committed record grants for this identity (currently none) and refuse the rest. No stage runs."""
+    import importlib.util
+
+    import nbformat
+    from nbclient import NotebookClient
+    from nbclient.exceptions import CellExecutionError
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("test_notebook_fixtures", root / "tests" / "test_notebook.py")
+    fixtures = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fixtures)
+    fixtures.cicids_fixture(tmp_path / "data" / "CNS2022" / "CICIDS2017", np.random.default_rng(0))
+    monkeypatch.setenv("AEGIS_DATA_ROOT", str(tmp_path / "data"))
+    monkeypatch.setenv("AEGIS_OUTPUT_DIR", str(tmp_path / "output"))
+    monkeypatch.setenv("AEGIS_S2_STAGE", stage)
+
+    notebook = _notebook_builder().build()
+    guard = next(i for i, c in enumerate(notebook.cells) if "identity.authorization(STAGE" in c.source)
+    notebook.cells = notebook.cells[:guard + 1]
+    client = NotebookClient(notebook, timeout=600, kernel_name="python3",
+                            resources={"metadata": {"path": str(tmp_path)}})
+    if allowed:
+        client.execute()
+        text = "".join(o.get("text", "") for o in notebook.cells[guard].outputs)
+        assert f"S2 identity       {identity.digest()}" in text
+        assert "Stage calibration is authorized. Compute stop: 12.0 CPU-h" in text
+    else:
+        with pytest.raises(CellExecutionError, match="PermissionError"):
+            client.execute()
+    assert not (tmp_path / "output").exists()

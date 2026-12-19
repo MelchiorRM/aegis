@@ -229,7 +229,10 @@ class Runner:
         if stage == "calibration":
             self.run_seed(seeds[0], (protocol.REFERENCE,), self.folds)
             rows = pd.read_csv(self.ledger.path)
-            per_fit = rows[rows["stage"] == "calibration"]["cpu_seconds"].astype(float)
+            # The fits only: the stage's ledger rows also hold steps such as loading the data.
+            fit_rows = (rows["stage"] == "calibration") & rows["label"].astype(str).str.startswith(
+                f"seed{seeds[0]}:{protocol.REFERENCE}:")
+            per_fit = rows[fit_rows]["cpu_seconds"].astype(float)
             # V0's seed-0 folds are saved here, so main refits them once more for V6 (not saved).
             n_fits = len(protocol.FITTED_VARIANTS) * len(self.prep.families) * len(seeds) + len(self.prep.families)
             n_rerun = len(protocol.RERUN_VARIANTS) * len(self.prep.families) * len(seeds)

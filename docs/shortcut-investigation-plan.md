@@ -130,3 +130,5 @@ drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above.
 **Recorded (owner, 2026-12-19):** S2 decisions 1 to 3 approved; decision 3 of this plan: both (S3a and S3b). S2 pre-registration signed 2026-12-19T08:53:08Z (revision 2); implementation and compute not yet authorized.
 
 **Recorded (owner, 2026-12-19):** S2 identity addendum signed for `f7b02bc4e5d4c21c` (2026-12-19T14:09:48Z); stage authorization 1 covers calibration only. Main and rerun need a separate authorization after the calibration result.
+
+**Recorded (2026-12-19):** a calibration bug was fixed before any real-data fit (CPU per fit included the data load). The S2 identity is now `700c5d785267f742`; the signed addendum for `f7b02bc4e5d4c21c` is superseded and authorization 1 no longer applies. The new addendum awaits the owner's signature and a new calibration authorization.
