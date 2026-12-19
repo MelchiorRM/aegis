@@ -344,10 +344,10 @@ def test_guard_is_default_deny(tmp_path):
         {"stop_at_cpu_hours": 20.0}
 
 
-def test_the_committed_registration_allows_no_stage():
-    # The addendum for the current identity is unsigned (the signed one names a superseded identity), and
-    # authorization 1 predates any new signature. Update this when the owner signs and authorizes again.
-    for stage in protocol.STAGES + ("report",):
+def test_the_committed_registration_allows_only_calibration():
+    # Authorization 2, after the addendum for the current identity. Authorization 1 named the superseded identity.
+    assert identity.authorization("calibration") == {"stop_at_cpu_hours": protocol.STOP_AT}
+    for stage in ("main", "rerun", "report"):
         with pytest.raises(PermissionError):
             identity.authorization(stage)
 
@@ -385,10 +385,10 @@ def test_notebook_is_current():
     assert all(not cell.get("outputs") for cell in committed.cells if cell.cell_type == "code")
 
 
-@pytest.mark.parametrize("stage,allowed", [("calibration", False), ("main", False)])
+@pytest.mark.parametrize("stage,allowed", [("calibration", True), ("main", False)])
 def test_notebook_guard_follows_the_committed_record(tmp_path, monkeypatch, stage, allowed):
     """Runs the notebook up to the guard on small CSV files: the embedded source and record must authorize
-    the stages the committed record grants for this identity (currently none) and refuse the rest. No stage runs."""
+    the stages the committed record grants for this identity (currently calibration) and refuse the rest. No stage runs."""
     import importlib.util
 
     import nbformat

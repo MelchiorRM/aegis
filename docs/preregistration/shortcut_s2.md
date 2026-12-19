@@ -190,8 +190,8 @@ Implementation authorized by the owner ("start S2 implementation", recorded 2026
     identity). Any change to an S2 file or a reused file changes it. Signed 2026-12-19T14:09:48Z; superseded
     by the fix below before any real-data fit.
   - After the calibration fix (2026-12-19): **`700c5d785267f742`**. Only `shortcut_s2/experiment.py` changed;
-    the protocol constants and the reused files are identical. Its addendum is a draft until the owner signs it,
-    and calibration needs a new authorization after that signature.
+    the protocol constants and the reused files are identical. Signed by the owner 2026-12-19T15:48:07Z;
+    stage authorization 2 covers calibration only.
 - **Tests:** `tests/test_shortcut_s2.py` 18 passed. Full suite 236 passed after the three notebooks were rebuilt.
   They embed the whole package source, so a new package makes them stale (4 failures before the rebuild, as when
   Config B was added).

@@ -8,7 +8,7 @@
  "registered_note": "Recorded by Claude on the owner's instruction, \"record the approval for S2\".",
  "amendments": [],
  "identity_addendum": {
-  "status": "draft",
+  "status": "signed",
   "s2_identity": "700c5d785267f742",
   "supersedes": "f7b02bc4e5d4c21c (signed 2026-12-19T14:09:48Z; see superseded_addenda)",
   "command": "python -m aegis.shortcut_s2.identity",
@@ -31,12 +31,12 @@
   },
   "tests": {
    "data": "synthetic only; not real-data validation",
-   "shortcut_s2": null,
-   "full_suite": null
+   "shortcut_s2": "tests/test_shortcut_s2.py 21 passed",
+   "full_suite": "239 passed (aa121cd)"
   },
   "records_hashes_only": true,
-  "signed_by": null,
-  "signed_utc": null
+  "signed_by": "MelchiorRM",
+  "signed_utc": "2026-12-19T15:48:07Z"
  },
  "stage_authorizations": [
   {
@@ -49,6 +49,17 @@
    "authorized_by": "MelchiorRM",
    "authorized_utc": "2026-12-19T14:09:48Z",
    "note": "\"sign the identity addendum and authorize calibration\" (2026-12-19); recorded by Claude on the owner's instruction; granted under identity f7b02bc4e5d4c21c, which is superseded: it predates any new addendum signature, so the check no longer counts it"
+  },
+  {
+   "number": 2,
+   "stages": [
+    "calibration"
+   ],
+   "s2_identity": "700c5d785267f742",
+   "scope": "calibration only (seed 0, reference variant, the 4 held-out families); main and rerun are not authorized and need a separate authorization after the calibration result; under the registered stop of 12 CPU-h; on a machine with more than 12 GB of RAM (section 10)",
+   "authorized_by": "MelchiorRM",
+   "authorized_utc": "2026-12-19T15:48:07Z",
+   "note": "\"yes\" to signing the new addendum and a new calibration-only authorization (2026-12-19), after the calibration fix; recorded by Claude on the owner's instruction"
   }
  ],
  "compute_approvals": [],

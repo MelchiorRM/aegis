@@ -132,3 +132,5 @@ drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above.
 **Recorded (owner, 2026-12-19):** S2 identity addendum signed for `f7b02bc4e5d4c21c` (2026-12-19T14:09:48Z); stage authorization 1 covers calibration only. Main and rerun need a separate authorization after the calibration result.
 
 **Recorded (2026-12-19):** a calibration bug was fixed before any real-data fit (CPU per fit included the data load). The S2 identity is now `700c5d785267f742`; the signed addendum for `f7b02bc4e5d4c21c` is superseded and authorization 1 no longer applies. The new addendum awaits the owner's signature and a new calibration authorization.
+
+**Recorded (owner, 2026-12-19):** identity addendum for `700c5d785267f742` signed 2026-12-19T15:48:07Z; stage authorization 2 covers calibration only, on a machine with more than 12 GB of RAM. Main and rerun need a separate authorization after the calibration result.
