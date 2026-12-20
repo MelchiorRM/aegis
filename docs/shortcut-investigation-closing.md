@@ -1,6 +1,6 @@
 # Shortcut investigation: closing note (TCP window columns)
 
-**Status: DRAFT, for the owner's review.** Closes the investigation of `docs/shortcut-investigation-plan.md`
+**Status: APPROVED by the owner on 2026-12-20; the investigation is closed.** Closes the investigation of `docs/shortcut-investigation-plan.md`
 (approved 2026-12-06), which the Config B closure record required (`docs/decisions/config-b-closure.md`, section 4,
 item 1). It collects what was found and what stays open; the evidence is in the stage notes:
 - `docs/shortcut-s1-findings.md` (S1, approved 2026-12-19);
