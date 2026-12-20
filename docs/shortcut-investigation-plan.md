@@ -138,3 +138,5 @@ drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above.
 **Recorded (2026-12-19):** S2 calibration, main, rerun and report ran on the local machine (8.70 CPU-h; determinism and replication checks passed). Findings: `docs/shortcut-s2-findings.md`, approved by the owner on 2026-12-20.
 
 **Recorded (owner, 2026-12-20):** S2 findings approved. Window columns decided (criterion 4): keep them as they are, with the window ablation as a guardrail in every standard evaluation and no median imputation of window zeros; revisit after S3 (`docs/decisions/tcp-window-columns.md`). The CIC-DDoS2019 archives (`CSV-01-12.zip`, `CSV-03-11.zip`) are downloaded.
+
+**Recorded (2026-12-20):** S3a and S3b ran (no fits). CIC-DDoS2019 has no port-scan traffic, so portscan's window dependence has no independent test without protected data; S3 recommends no fits on CIC-DDoS2019. Findings: `docs/shortcut-s3-findings.md`, approved by the owner on 2026-12-20. The window decision stands after S3, with an added rule: no scoring across extractors without an explicit mapping of −1 and 0 (the S1 zero-cause categories).
