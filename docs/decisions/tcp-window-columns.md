@@ -11,7 +11,8 @@
 
 ## 1. Decision
 1. **Keep both columns as they are** (S2's V0) in future pipelines. Config A and Config B stay frozen and unchanged.
-2. **Guardrail (criterion 5, to be built):** every standard evaluation on a dataset that has these columns also
+2. **Guardrail (criterion 5; built 2026-12-20 as `src/aegis/evaluation/window_guardrail.py`, tests in
+   `tests/test_window_guardrail.py`):** every standard evaluation on a dataset that has these columns also
    reports the window-dropped ablation (S2's V1) for each held-out family, with S2's statistics (paired by seed,
    bootstrap interval, classification, shortcut rule). A result is reported with its ablation beside it.
 3. **No one-sided neutralization:** window zeros are never replaced by the training median or any other imputed
