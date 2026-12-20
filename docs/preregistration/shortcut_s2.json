@@ -60,6 +60,18 @@
    "authorized_by": "MelchiorRM",
    "authorized_utc": "2026-12-19T15:48:07Z",
    "note": "\"yes\" to signing the new addendum and a new calibration-only authorization (2026-12-19), after the calibration fix; recorded by Claude on the owner's instruction; scope edited 2026-12-19 with section 10 (owner's decision): 'on a machine with more than 12 GB of RAM' became 'on the local machine'"
+  },
+  {
+   "number": 3,
+   "stages": [
+    "main",
+    "rerun"
+   ],
+   "s2_identity": "700c5d785267f742",
+   "scope": "main (every seed, held-out family and variant) and rerun (reference and cause_only again, compared exactly), in order, on the local machine (section 10), under the registered stop of 12 CPU-h in total; the report follows from rerun. Calibration measured 176.8 CPU-s per fit and projected 8.05 CPU-h for main and rerun (164 fits), above the 6 CPU-h planning estimate and under the stop; no compute approval past the stop",
+   "authorized_by": "MelchiorRM",
+   "authorized_utc": "2026-12-19T16:10:14Z",
+   "note": "\"yes\" to authorizing main and rerun after the calibration result (2026-12-19); recorded by Claude on the owner's instruction"
   }
  ],
  "compute_approvals": [],

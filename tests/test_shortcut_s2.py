@@ -344,12 +344,11 @@ def test_guard_is_default_deny(tmp_path):
         {"stop_at_cpu_hours": 20.0}
 
 
-def test_the_committed_registration_allows_only_calibration():
-    # Authorization 2, after the addendum for the current identity. Authorization 1 named the superseded identity.
-    assert identity.authorization("calibration") == {"stop_at_cpu_hours": protocol.STOP_AT}
-    for stage in ("main", "rerun", "report"):
-        with pytest.raises(PermissionError):
-            identity.authorization(stage)
+def test_the_committed_registration_allows_every_stage_after_the_addendum():
+    # Authorizations 2 (calibration) and 3 (main, rerun; report follows rerun), after the addendum for the current
+    # identity. Authorization 1 named the superseded identity.
+    for stage in protocol.STAGES + ("report",):
+        assert identity.authorization(stage) == {"stop_at_cpu_hours": protocol.STOP_AT}
 
 
 def test_identity_covers_every_file_and_constant(monkeypatch):
@@ -385,10 +384,10 @@ def test_notebook_is_current():
     assert all(not cell.get("outputs") for cell in committed.cells if cell.cell_type == "code")
 
 
-@pytest.mark.parametrize("stage,allowed", [("calibration", True), ("main", False)])
+@pytest.mark.parametrize("stage,allowed", [("calibration", True), ("main", True)])
 def test_notebook_guard_follows_the_committed_record(tmp_path, monkeypatch, stage, allowed):
     """Runs the notebook up to the guard on small CSV files: the embedded source and record must authorize
-    the stages the committed record grants for this identity (currently calibration) and refuse the rest. No stage runs."""
+    the stages the committed record grants for this identity (currently every stage) and refuse the rest. No stage runs."""
     import importlib.util
 
     import nbformat
@@ -413,7 +412,7 @@ def test_notebook_guard_follows_the_committed_record(tmp_path, monkeypatch, stag
         client.execute()
         text = "".join(o.get("text", "") for o in notebook.cells[guard].outputs)
         assert f"S2 identity       {identity.digest()}" in text
-        assert "Stage calibration is authorized. Compute stop: 12.0 CPU-h" in text
+        assert f"Stage {stage} is authorized. Compute stop: 12.0 CPU-h" in text
     else:
         with pytest.raises(CellExecutionError, match="PermissionError"):
             client.execute()
