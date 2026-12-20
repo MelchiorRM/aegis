@@ -135,4 +135,6 @@ drafted (`docs/preregistration/shortcut_s2.md`). S3 to be verified: done above.
 
 **Recorded (owner, 2026-12-19):** identity addendum for `700c5d785267f742` signed 2026-12-19T15:48:07Z; stage authorization 2 covers calibration only, on the local machine (section 10 edited in place by the owner the same day; it first said a machine with more than 12 GB of RAM). Main and rerun need a separate authorization after the calibration result.
 
-**Recorded (2026-12-19):** S2 calibration, main, rerun and report ran on the local machine (8.70 CPU-h; determinism and replication checks passed). Findings: `docs/shortcut-s2-findings.md`, draft for the owner's review.
+**Recorded (2026-12-19):** S2 calibration, main, rerun and report ran on the local machine (8.70 CPU-h; determinism and replication checks passed). Findings: `docs/shortcut-s2-findings.md`, approved by the owner on 2026-12-20.
+
+**Recorded (owner, 2026-12-20):** S2 findings approved. Window columns decided (criterion 4): keep them as they are, with the window ablation as a guardrail in every standard evaluation and no median imputation of window zeros; revisit after S3 (`docs/decisions/tcp-window-columns.md`). The CIC-DDoS2019 archives (`CSV-01-12.zip`, `CSV-03-11.zip`) are downloaded.

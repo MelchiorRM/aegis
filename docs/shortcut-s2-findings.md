@@ -1,6 +1,6 @@
 # Shortcut investigation S2: findings of the TCP window ablation (improved CICIDS2017)
 
-**Status: DRAFT, for the owner's review.** Stage S2 of `docs/shortcut-investigation-plan.md`, run under the
+**Status: APPROVED by the owner on 2026-12-20.** Stage S2 of `docs/shortcut-investigation-plan.md`, run under the
 registered protocol `docs/preregistration/shortcut_s2.md` (revision 2, with section 10 edited by the owner on
 2026-12-19), identity `700c5d785267f742`, authorizations 2 (calibration) and 3 (main, rerun; the report follows).
 Only development data was used, already used in full by Phase 1, Config B and S1.
@@ -124,8 +124,8 @@ Section 6.3 asks for the thresholds, to read V6. Mean threshold at 1% target FPR
    - bot: it relies on no window value of its own; its drops come through the threshold and an unstable model.
    - dos: the testbed values (S1) carry no measurable recall.
    - Open: why bot's model becomes unstable, and the small backward values (229 to 247).
-3. Dependence measured: **met** by this note, pending the owner's review.
-4. Decision recorded: not started (owner).
+3. Dependence measured: **met** (this note, approved 2026-12-20).
+4. Decision recorded: **met** on 2026-12-20, after this note: keep, with guardrail (`docs/decisions/tcp-window-columns.md`).
 5. Guardrail in place: not started.
 6. Limits stated: section 6 here; S3 pending.
 
