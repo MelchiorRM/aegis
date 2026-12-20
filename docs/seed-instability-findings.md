@@ -1,6 +1,7 @@
 # Seed instability under window treatments: findings
 
-**Status: DRAFT, parts 1 and 2, for the owner's review.** Open item 1 of `docs/shortcut-investigation-closing.md`
+**Status: APPROVED by the owner on 2026-12-21, parts 1 and 2,** with the explanation accepted as plausible and
+limited to bot and portscan on improved CICIDS2017 (section 3). Open item 1 of `docs/shortcut-investigation-closing.md`
 (owner, 2026-12-20): why does model performance change substantially across seeds under the window treatments?
 
 ## Part 1: descriptive, from S2's stored folds (no fits)
@@ -13,7 +14,8 @@
 - **The raw view's attack rows do not change:** every raw row of the held-out family is scored in each seed (the
   runner's `attack = raw_family == held_out`; the counts are identical).
 - **What does change:** the training sample, the forest's seed, and the validation benign rows that set the
-  threshold. Realized FPR on the test benign rows ranges from 0.009 to 0.013 across seeds.
+  threshold. Realized FPR on the test benign rows ranges from 0.009 to 0.014 across seeds and families (0.009 to
+  0.013 for bot), and from 0.005 to 0.021 with the neutralization variants included.
 - **The deduplicated view** scores only that seed's test partition of the family, about 20%: bot 147 of 736 rows.
   Its rows differ by seed. AUC is computed on these rows.
 
@@ -44,7 +46,8 @@ How to read them:
 - **Bot: a threshold cliff.**
   - AUC is high and stable (0.99, sd 0.003 to 0.005) in `reference`, `no_window`, `values_only` and
     `values_recoded`, yet recall swings.
-  - **Bot's scores sit at the edge of the benign 1% tail:** at 0.1% target FPR its recall is 0 in every variant.
+  - **Bot's scores sit at the edge of the benign 1% tail:** at 0.1% target FPR its recall is 0 in every
+    variant except `values_recoded` (at most 0.010 in one seed).
     So most bot rows score between the benign 99th and 99.9th percentiles.
   - A shift in the threshold (realized FPR 0.9% to 1.3%) or in the scores moves a block of bot rows across it.
   - **The reference was stable by luck, not by margin:**
@@ -179,3 +182,28 @@ d0596e61622dfc1c839a4693ac5177a486fd338f950cd05d10c5dc6d8c1cef21  seed_instabili
 23e54e299e842e114af144ddcbb7164959bc25ab5da93ffaad6d5cbca1f66b54  seed_instability_p2_analysis/portscan_train_profile.csv
 915b2e3f9d917cef974eb23ed6f3e9ec6d5ff882a28888263d523526f146b3b1  seed_instability_p2_analysis/summary.json
 ```
+
+## 3. Review and owner decisions (2026-12-21)
+### 3.1 Verification
+- **Every number** in the tables of sections 1.2 and 2.1, and the probe and pattern figures of 2.2, was recomputed
+  from `results/seed_instability_p1/` and `results/seed_instability_p2_analysis/`: no mismatch.
+- **Deduplication wording (section 1.1) confirmed:**
+  - Bot has 147 deduplicated test attack rows in every seed, against 736 raw attack rows, the same in every seed.
+  - The stored row hash takes 5 different values over the 5 seeds, which only the deduplicated part can cause.
+- **Two sentences corrected at review**, both overstating slightly:
+  - The realized FPR range is 0.009 to 0.014 across seeds and families (0.009 to 0.013 for bot), and 0.005 to
+    0.021 with the neutralization variants. It had read 0.009 to 0.013.
+  - Bot's recall at 0.1% target FPR is 0 except in `values_recoded`, at most 0.010. It had read "0 in every
+    variant".
+
+### 3.2 Decisions
+1. **The explanation is accepted as plausible,** for these two families on this capture only. It is not a general
+   claim about held-out recall, Random Forests or other datasets.
+2. **Per-seed reporting is adopted:**
+   - For held-out families, results are reported per seed, with recall at the oracle threshold beside the mean,
+     not as a mean alone.
+   - This applies to future reports, including the guardrail's ablation. The approved S2 notes keep their
+     tables, and their per-seed values are in `results/shortcut_s2/results.csv`.
+3. **Deferred:** more trees, more seeds, or a different threshold design are changes to the detector's
+   configuration. Each needs a separately registered experiment. None is made here, and Config A and Config B stay
+   frozen.

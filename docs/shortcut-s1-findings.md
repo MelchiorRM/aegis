@@ -11,6 +11,14 @@ was fitted. Only development data was read, and it had already been used in full
   data on 7 columns before anything was computed (`summary.json`, `alignment`).
 - Counts below are cleaned rows unless marked raw.
 
+> **Cross-reference, 2026-12-21** (`docs/bwd-window-values-findings.md`, approved): in the improved release,
+> `Bwd Init Win Bytes` holds the window of the flow's **last** backward packet, not the first. So:
+> - "backward real zero, every one an RST reply" (section 1) reads: the flow's last backward packet was a reset;
+> - the backward values 229 to 247 (sections 2 and 4) are a Linux host's scaled ACK window at the end of the flow:
+>   for dos, the Ubuntu victim server's, not a testbed signature in themselves.
+>
+> No number in this note changes.
+
 ## 1. What the columns record (Q1, acceptance criterion 1)
 - No negative values. Every non-TCP row has 0 in both columns, and no non-TCP row has a nonzero window. So a 0 has
   three causes, not two: **not_tcp**, **unobserved** (TCP, no packet in that direction) and **real_zero** (TCP,

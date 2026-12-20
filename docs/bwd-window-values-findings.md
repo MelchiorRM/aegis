@@ -1,6 +1,7 @@
 # The backward window values 229 to 247: findings
 
-**Status: DRAFT, for the owner's review.** Open item 2 of `docs/shortcut-investigation-closing.md` (owner,
+**Status: APPROVED by the owner on 2026-12-21, after the verification in section 7.** The reinterpretation of S1
+and S2 (section 5) is accepted. Their numbers are unchanged, and both approved notes carry a dated cross-reference. Open item 2 of `docs/shortcut-investigation-closing.md` (owner,
 2026-12-20): determine the origin of the backward window values 229 to 247, and whether they reflect traffic
 behaviour, extraction, or host characteristics.
 
@@ -136,3 +137,51 @@ a46fc77c14b8599ca8ec5f1af17cd1b4afadc0e90f12503434a789d3114b0e6b  improved_hosts
 c61484c2e2d51c48d95312dea40cada9c606f7aaa3de584d7accb67b5e8bf825  original_syn_by_class.csv
 fe4c9b7c9a88ff753dc25a956acfa94008d6a535d3d098b49096f3f664df11ce  summary.json
 ```
+
+## 7. Verification at review (2026-12-21)
+The owner asked for the two weak points to be checked before accepting: the packet-level inference and the
+incomplete source history.
+
+### 7.1 A test that separates the two rules
+- Script: `analysis/bwd_window_values/verify_last_packet.py` (sha256 `a97acf16e073098637e58bf66b6107363fcd0fb0fe656dd969b57851bbd289e4`).
+- Output: `results/bwd_window_values_verify/verify_last_packet.json` (sha256 `fafb0c784922bc7d6236ddc96e9eea5944350bb97d1b1015227d7481080bc4cf`).
+- The test, on 754,252 improved-release TCP handshake flows with three or more backward packets:
+  - Under "last backward packet", a backward reset (window 0) at the end records 0.
+  - Under "first non-zero" (the fork after `2ad81fd`), the SYN-ACK's window is kept whatever follows.
+
+| measure | result |
+|---|---|
+| a recorded 0 comes with a backward RST | **99.99%** |
+| a 0 without any backward RST | **0.0004%** (4 per million) |
+| a 0 when a backward RST is present | 59.8% (the reset is not always the last backward packet) |
+| SYN-ACK-like values (29200, 28960, 65535, 8192, …) | **0.5%** (the "first non-zero" rule predicts nearly all) |
+
+- **"First non-zero" is ruled out for the released data.** A 0 after a non-zero SYN-ACK is impossible under that
+  rule, yet it occurs in 59.8% of flows with a backward reset, and only with one.
+- **The last-packet rule fits every measure.** The data alone cannot exclude a rule that keeps some other late
+  packet, but the source closes that gap.
+
+### 7.2 The source at the time of the data
+- **Full history:** all 28 commits touching `BasicFlow.java` were listed (one page, no further pages).
+- **The last commit before 2022-07-01:** `9114097`, 2022-06-27, "ICMP implementation", the companion page's
+  "Added ICMP protocol support".
+  - Read in full at that commit (raw file, complete).
+  - In `addPacket`'s backward branch the assignment `Init_Win_bytes_backward = packet.getTCPWindow();` is
+    **unconditional**.
+  - `Init_Win_bytes_forward` is set only in `firstPacket`.
+- **Between `9114097` and the fix `2ad81fd` (2023-07-18)** the history lists only `e19a160` (2022-10-14) and
+  `381bc30` (2023-07-17). Neither diff touches these lines.
+- **The tool page** (https://intrusion-detection.distrinet-research.be/CNS2022/Tools_Documentation.html) names
+  this fork as the fixed tool. Its listed changes map to commits up to `9114097`.
+- **Still inferred:**
+  - No page names the commit that produced the released CSVs.
+  - The paper's month is not established (the companion page gives 2022).
+  - The history list was partly read from a summary of a long API response. The commit pages themselves were
+    read verbatim.
+
+### 7.3 Conclusion
+**Supported.** Two independent lines agree:
+- the data's behaviour, including a test the two candidate rules disagree on;
+- the code in force from mid-2022 until July 2023.
+
+No packet capture was examined. That limit stands, but it no longer carries the conclusion alone.

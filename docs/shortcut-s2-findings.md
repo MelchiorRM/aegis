@@ -18,6 +18,16 @@ Variants (section 3 of the pre-registration): V0 `reference`; V1 `no_window` (wi
 indicators); V4 `values_only` (zeros neutralized); V5 `neutralize_train` (neutralized in training only); V6
 `neutralize_eval` (V0's model, neutralized when scoring and when setting the threshold).
 
+> **Cross-reference, 2026-12-21:**
+> - From `docs/bwd-window-values-findings.md` (approved): the backward window column is the flow's **last**
+>   backward packet's window. Portscan's dependence on "the zero's cause" (section 3) is a dependence on the flow
+>   ending with the target's reset, still behaviour (a closed port's answer).
+> - From `docs/seed-instability-findings.md` (approved): bot's and portscan's large seed spreads (section 2) come
+>   from recall resting on a few tree votes, plausibly and for this capture only. Future reports give per-seed
+>   values and oracle recall beside means. This note's per-seed values are in `results/shortcut_s2/results.csv`.
+>
+> No number in this note changes.
+
 ## 1. Checks (section 8): both passed
 - **Determinism:** the rerun of V0 and V3 (80 rows) equals main in every column except timing. 0 differences.
 - **Replication:** V1 and V4 equal Config B's arm-A `no_tcp_window` and `neutralize_missing_markers` rows exactly
