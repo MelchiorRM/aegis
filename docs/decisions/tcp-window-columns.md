@@ -4,7 +4,7 @@
 `docs/shortcut-s1-findings.md` and `docs/shortcut-s2-findings.md`, both approved by the owner.
 
 - **Status: APPROVED by the owner on 2026-12-20; revisited after S3 the same day, decision unchanged, rule 5
-  added by the owner.** Original choice (option "keep, with guardrail", chosen from four: keep with
+  added by the owner; rule 5 amended 2026-12-21 (backward window semantics).** Original choice (option "keep, with guardrail", chosen from four: keep with
   guardrail, drop both, re-encode as zero cause, decide after S3).
 - **Columns:** `FWD Init Win Bytes` and `Bwd Init Win Bytes` (improved CICIDS2017), and their counterparts in other
   datasets (`Init_Win_bytes_forward`/`_backward` in the original release and CIC-DDoS2019).
@@ -30,6 +30,20 @@
    S1's zero-cause categories (not TCP / unobserved / real zero, per direction, from `Protocol` and the packet
    counts) are such a mapping. On data without `Protocol`, the mapping is incomplete, and that is reported, not
    assumed away.
+
+   **Amendment (2026-12-21, owner; `docs/bwd-window-values-findings.md`):** mapping −1 and 0 is necessary but not
+   enough for the backward column.
+   - **The extractors may keep different packets under the same name.** In the improved release, "Bwd Init Win
+     Bytes" is the window of the flow's **last** backward packet: the extractor overwrote it on every backward
+     packet until commit `2ad81fd` (2023-07-18), after the release. From that commit on, the same fork keeps the
+     first non-zero backward window. Which packet the original release and CICFlowMeter-V3 keep is not
+     established.
+   - **So the backward window is compared, or scored across extractors, only between extractors known to keep the
+     same packet.** Where that is unknown, the backward column is left out of the cross-extractor comparison, and
+     the omission is reported.
+   - **The forward column** is the flow's first packet (the SYN) in the versions examined. Its encoding still
+     falls under the mapping above.
+   - **Reading the improved release's backward zero:** the flow's last backward packet was a reset (window 0).
 
 ## 2. Why (from S2, raw view, 1% target FPR, 5 seeds)
 - **No alternative improved recall for any family.** Every variant's mean was at or below the reference's.
